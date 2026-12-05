@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "patient": "",
+  "updated": "2026-12-05",
+  "note": "ده ملف مثال ببيانات وهمية. انسخه باسم data/schedule.json واكتب فيه أدويتك الحقيقية. البرنامج بيقرا من data/schedule.json ومش بيبعت حاجة على الإنترنت.",
+  "settings": {
+    "window_minutes": 90,
+    "snooze_minutes": 10,
+    "refill_alert_days": 5,
+    "dialog_timeout_minutes": 10,
+    "speech": true
+  },
+  "slots": {
+    "breakfast": "08:30",
+    "morning": "09:00",
+    "lunch": "15:00",
+    "dinner": "21:00"
+  },
+  "meds": [
+    {
+      "id": "example-morning",
+      "name": "ميتفورمين 500",
+      "name_en": "Metformin 500",
+      "active_ingredient": "ميتفورمين",
+      "dose": "قرص واحد",
+      "slot": "breakfast",
+      "pills_left": 60,
+      "pills_per_dose": 1,
+      "refill_alert_days": 5,
+      "purpose": "مثال: دوا بيتاخد بعد الفطار",
+      "source": "مثال",
+      "status": "active"
+    },
+    {
+      "id": "example-twice",
+      "name": "باراسيتامول 500",
+      "name_en": "Paracetamol 500",
+      "active_ingredient": "باراسيتامول",
+      "dose": "قرص واحد",
+      "times": ["09:00", "21:00"],
+      "pills_left": 30,
+      "pills_per_dose": 1,
+      "refill_alert_days": 5,
+      "purpose": "مثال: دوا كل ١٢ ساعة",
+      "source": "مثال",
+      "status": "active"
+    },
+    {
+      "id": "example-night",
+      "name": "فيتامين د 50000",
+      "name_en": "Vitamin D 50000",
+      "active_ingredient": "كوليكالسيفيرول",
+      "dose": "كبسولة واحدة",
+      "slot": "dinner",
+      "pills_left": 8,
+      "pills_per_dose": 1,
+      "refill_alert_days": 5,
+      "purpose": "مثال: دوا بعد العشا",
+      "source": "مثال",
+      "status": "active"
+    },
+    {
+      "id": "example-substitute",
+      "name": "دوا بديل (مثال)",
+      "name_en": "Example substitute",
+      "dose": "قرص واحد",
+      "purpose": "مثال لدوا مكرر أو بديل",
+      "note": "الأدوية اللي حالتها substitute بتظهر في القايمة بس البرنامج مش بينبه عليها",
+      "status": "substitute"
+    },
+    {
+      "id": "example-needs-doctor",
+      "name": "دوا مستني جرعة (مثال)",
+      "name_en": "Example awaiting dose",
+      "dose": "قرص واحد",
+      "purpose": "مثال لدوا لسه محتاج جرعة أو ميعاد من الدكتور",
+      "note": "الأدوية اللي حالتها needs_doctor مش بيتنبه عليها",
+      "status": "needs_doctor"
+    }
+  ]
+}
