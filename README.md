@@ -17,12 +17,14 @@
 1. حمّل المشروع (Code ← Download ZIP) وفك الضغط في أي مكان، مثلاً `C:\Dawa`.
 2. اتأكد إن **Python 3.8 أو أحدث** متثبت. لو مش متثبت، نزّله من python.org وعلّم على **Add Python to PATH**.
 3. أول تشغيل هيعمل `data/schedule.json` من ملف المثال. عدّله بأدويتك، أو شغّل البرنامج وسجّل من القايمة.
-4. افتح `install.ps1` بالزر اليمين ← **Run with PowerShell**. ده بيثبت المنبه إنه يشتغل لوحده مع بداية ويندوز، وبيقولهالك بالصوت.
+4. دبل كليك على `install.bat`. ده بيثبت المنبه إنه يشتغل لوحده مع بداية ويندوز، وبيقولهالك بالصوت. (لو بتحب PowerShell: `install.ps1` بالزر اليمين ← Run with PowerShell، نفس الحاجة.)
 5. خلاص. المنبه هيشتغل مع كل تشغيل للجهاز.
 
 ### التشغيل اليدوي
 
-افتح PowerShell أو CMD في فولدر المشروع واكتب:
+أسهل طريقة: دبل كليك على `run.bat`. بيفتح البرنامج على طول، ومش محتاج تكتب أي حاجة. لو بايثون مش متثبت، هيقولك بالعربي تنزله منين.
+
+أو افتح PowerShell أو CMD في فولدر المشروع واكتب:
 
 ```
 python dawa.py
@@ -80,7 +82,9 @@ python dawa.py
 ```
 dawa.py                 البرنامج كله
 schedule.example.json   مثال ببيانات وهمية — انسخه لـ data/schedule.json
-install.ps1             تثبيت التشغيل التلقائي مع ويندوز
+run.bat                 تشغيل البرنامج بدبل كليك
+install.bat             تثبيت التشغيل التلقائي (بديل install.ps1)
+install.ps1             تثبيت التشغيل التلقائي مع ويندوز (PowerShell)
 uninstall.ps1           إزالة التشغيل التلقائي
 tests/                  اختبارات (python -m unittest discover -s tests)
 .github/workflows/      تشغيل الاختبارات على ويندوز ولينكس مع كل تعديل
@@ -114,9 +118,9 @@ Built for screen-reader users (NVDA) and keyboard-only use: no mouse, no colors,
 
 1. Download the ZIP and unpack it, e.g. `C:\Dawa`.
 2. Install Python 3.8+ (tick **Add Python to PATH**).
-3. Right-click `install.ps1` → **Run with PowerShell**. It registers the reminder to start with Windows and says so out loud.
+3. Double-click `install.bat`. It registers the reminder to start with Windows and says so out loud. (`install.ps1` still works if you prefer PowerShell.)
 4. Done.
 
-Manual run: `python dawa.py` (menu), `python dawa.py --today`, `--next`, `--stock`, `--daemon`.
+Manual run: double-click `run.bat`, or `python dawa.py` (menu), `python dawa.py --today`, `--next`, `--stock`, `--daemon`.
 
 MIT licensed.
