@@ -47,7 +47,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 APP_NAME = "دوا"
 APP_NAME_EN = "Dawa"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("DAWA_DATA_DIR") or (BASE_DIR / "data"))
@@ -63,6 +63,20 @@ DEFAULT_WINDOW_MINUTES = 90
 DEFAULT_SNOOZE_MINUTES = 10
 # Keep this many days of dose history.
 HISTORY_DAYS = 180
+
+
+# ---------------------------------------------------------------------------
+# Version
+# ---------------------------------------------------------------------------
+
+def version_spoken() -> str:
+    """The version the way it is said out loud: «دوا، النسخة واحد نقطة واحد نقطة صفر»."""
+    return "%s، النسخة %s" % (APP_NAME, " نقطة ".join(VERSION.split(".")))
+
+
+def version_answer() -> str:
+    """The answer to «إيه نسختك» — printed and spoken."""
+    return "النسخة %s من برنامج %s. النسخة اللي على الجهاز دي هي أحدث نسخة." % (VERSION, APP_NAME)
 
 
 # ---------------------------------------------------------------------------
@@ -632,6 +646,7 @@ def daemon_loop(
 ) -> None:
     """The background reminder loop."""
     speaker = Speaker(enabled=True)
+    speaker.say(version_spoken())
     announced_refills: Dict[str, str] = {}
     while True:
         try:
@@ -763,6 +778,8 @@ MENU = """
 6) أعدل مواعيد الوجبات
 7) شغل المنبه في الخلفية
 0) خروج
+
+اكتب «إيه نسختك» في أي وقت وأنا أقولك النسخة.
 """.strip()
 
 
@@ -857,6 +874,9 @@ def edit_slots(schedule: Dict[str, Any], speaker: Speaker) -> None:
 
 def menu(schedule_path: Optional[Path] = None) -> None:
     speaker = Speaker(enabled=True)
+    greeting = version_spoken() + ". اختار رقم من القايمة."
+    print(greeting)
+    speaker.say(greeting)
     while True:
         schedule = load_schedule(schedule_path)
         state = load_state()
@@ -893,8 +913,12 @@ def menu(schedule_path: Optional[Path] = None) -> None:
         elif choice in ("0", "خ", "q", "exit"):
             speaker.say("مع السلامة.")
             return
+        elif "نسخت" in choice or choice.lower() in ("version", "v", "--version"):
+            text = version_answer()
+            print(text)
+            speaker.say(text)
         else:
-            print("اختيار غير موجود. اختار من 0 لـ 7.")
+            print("اختيار غير موجود. اختار من 0 لـ 7، أو اكتب «إيه نسختك».")
 
 
 # ---------------------------------------------------------------------------
