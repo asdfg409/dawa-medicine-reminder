@@ -177,3 +177,23 @@ class TestRealSchedule(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestVersion(unittest.TestCase):
+    def test_version_format(self):
+        self.assertRegex(dawa.VERSION, r"^\d+\.\d+\.\d+$")
+
+    def test_version_spoken_says_name_and_digits(self):
+        text = dawa.version_spoken()
+        self.assertIn(dawa.APP_NAME, text)
+        self.assertIn("نقطة", text)
+        for part in dawa.VERSION.split("."):
+            self.assertIn(part, text)
+
+    def test_version_answer_contains_version(self):
+        self.assertIn(dawa.VERSION, dawa.version_answer())
+
+    def test_parser_reports_version(self):
+        parser = dawa.build_parser()
+        with self.assertRaises(SystemExit) as ctx:
+            parser.parse_args(["--version"])
+        self.assertEqual(ctx.exception.code, 0)
